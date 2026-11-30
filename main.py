@@ -85,6 +85,13 @@ def main() -> None:
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(line + "\n")
 
+    # Read-back: the grader reads exactly this file, so confirm the
+    # bytes on disk are the line we meant to submit.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read().rstrip("\n")
+    if written != line:
+        raise SystemExit("entry.txt round-trip mismatch")
+
 
 if __name__ == "__main__":
     main()
